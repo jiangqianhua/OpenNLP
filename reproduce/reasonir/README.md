@@ -1,0 +1,175 @@
+# ReasonIR-8B 论文复现与检索实验
+
+## 1. 项目介绍
+
+本项目基于 ReasonIR-8B 官方预训练模型，
+在 ReTECo v1.1 Track 1 Tempo 数据集上
+开展检索复现与跨领域性能评估。
+
+官方仓库：
+https://github.com/facebookresearch/ReasonIR
+
+本项目主要完成模型部署、文档向量编码、
+密集检索、多领域评测及检索策略对比实验。
+
+## 2. 实验环境
+
+- Hardware: NVIDIA DGX Spark (GB10)
+- Architecture: ARM64
+- Docker: NVIDIA vLLM 26.02
+- Model: ReasonIR-8B
+- Model revision: c3d0690370ff4a8c3d3882d8dfa85c43650034fa
+- Sentence Transformers: 4.1.0
+- Transformers: 4.57.5
+- Precision: BF16
+- Embedding dimension: 4096
+- Max sequence length: 512
+- Batch size: 4
+- Similarity: Cosine Similarity
+- Top-K: 100
+
+## 3. 数据集
+
+- Dataset: ReTECo v1.1
+- Track: Track 1 Tempo
+- Split: Dev
+- Domains: 13
+- Documents: 1,167,159
+- Queries: 519
+
+## 4. 环境配置
+
+构建 Docker 镜像：
+
+```bash
+docker build -t reasonir:local .
+```
+
+模型及数据集需要提前准备，并按照以下目录存放：
+
+```text
+models/ReasonIR-8B/
+data/track1_tempo/
+```
+
+模型权重及原始数据集不包含在本仓库中。
+
+## 5. 批量检索实验
+
+```bash
+docker run -d \
+  --name reasonir-all \
+  --gpus all \
+  --ipc=host \
+  --network none \
+  -e HF_HUB_OFFLINE=1 \
+  -e TRANSFORMERS_OFFLINE=1 \
+  -v "$PWD":/workspace \
+  -w /workspace \
+  reasonir:local \
+  python -u scripts/retrieve_all_domains.py \
+  --batch-size 4 \
+  --max-length 512 \
+  --chunk-size 1024 \
+  --top-k 100
+```
+
+查看运行进度：
+
+```bash
+docker logs -f reasonir-all
+```
+
+脚本支持文档向量缓存、断点续跑、
+多领域自动检索和评测。
+
+新运行的结果保存至：
+
+results/all_domains_full_len512/
+
+仓库中的已提交结果位于 OpenNLP/results/reasonir/domains/。
+
+## 6. 最终实验结果
+
+| Metric | Domain Macro | Query Macro |
+|---|---:|---:|
+| Recall@10 | 0.3943 | 0.3903 |
+| Recall@100 | 0.7351 | 0.7380 |
+| MRR | 0.3487 | 0.3434 |
+| nDCG@10 | 0.3003 | 0.2880 |
+
+全部13个领域和519条Dev查询均已完成评测。
+
+## 7. 检索策略对比
+
+IOTA Dev 数据集：
+
+| Method | Recall@10 | Recall@100 | MRR | nDCG@10 |
+|---|---:|---:|---:|---:|
+| Full | 0.8333 | 1.0000 | 0.8333 | 0.7782 |
+| Chunked | 0.9167 | 1.0000 | 0.6667 | 0.7411 |
+| Multi-Step V1 | 0.0000 | 0.3056 | 0.0327 | 0.0000 |
+| Multi-Step V2 | 0.8333 | 1.0000 | 1.0000 | 0.8528 |
+
+Multi-Step V2 在 IOTA 上取得较好的实验结果，
+但由于查询数量较少且使用了额外步骤信息，
+该实验仅作为探索性对比，不作为正式全领域成绩。
+
+部分早期实验脚本保留了原始实验目录配置，
+运行时需要准备对应的历史缓存或调整路径。
+
+## 8. 评测验证
+
+安装评测依赖：
+
+```bash
+pip install pytrec-eval-terrier
+```
+
+验证已提交的检索结果：
+
+```bash
+python reproduce/reasonir/scripts/evaluate_all_domains.py \
+  --data data/track1_tempo
+```
+
+pytrec_eval 验证结果：
+
+- Domain Macro nDCG@10: 0.30034717981549697
+- Query Macro nDCG@10: 0.2879929639562959
+
+与自定义评测脚本结果一致。
+
+## 9. 实验成果
+
+- 完成 ReasonIR-8B 预训练模型部署。
+- 完成百万级文档向量编码与密集检索。
+- 实现向量缓存和断点续跑机制。
+- 完成13个领域的完整Dev评测。
+- 完成四种检索策略的探索性对比。
+- 通过 pytrec_eval 指标一致性验证。
+
+## 10. 实验局限性
+
+本项目为预训练模型的检索复现与迁移评估，
+未进行 ReasonIR 模型的重新训练。
+
+全领域实验使用512 tokens作为最大序列长度，
+可能导致部分长文档的信息截断。
+
+当前结果基于Dev数据集，
+不代表官方隐藏测试集成绩。
+
+## 11. 小组仓库目录说明
+
+- Code: reproduce/reasonir/
+- Results: results/reasonir/
+- Branch: feat/reasonir
+- Evaluation: 13 domains, 519 dev queries
+- Result prefix: 20261203_kalok_reasonir_
+
+Run Docker retrieval from reproduce/reasonir/.
+Run the submitted-result evaluation from the OpenNLP repository root.
+
+The independent evaluator has been validated using pytrec_eval.
+Integration with the shared baseline evaluation pipeline is pending.
