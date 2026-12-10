@@ -52,7 +52,7 @@ def main():
         item = json.loads(json.dumps(template))
         item["template_only"] = False
         item["run_id"] = f"20261205_memberB_glove100_{name}"
-        item["owner"] = "组员B"
+        item["owner"] = "jiangqianhua"
         item["method"] = f"GloVe 6B.100d average pooling + cosine ({'mean' if name == 'mean' else 'IDF-weighted mean'})"
         item["reproduction_scope_and_changes"] = (
             "课内词向量检索实现；完整13领域train/dev全库检索。非论文复现；未加入任何时间抽取、改写或重排序模块。"
@@ -137,7 +137,7 @@ def main():
         (run_root / "experiment_registration.json").write_text(json.dumps(item, ensure_ascii=False, indent=2), encoding="utf-8")
     evidence = {
         "date": "2026-12-05",
-        "owner": "组员B",
+        "owner": "jiangqianhua",
         "repo": "https://github.com/runlin1113/OpenNLP",
         "branch": "feat/inclass-memberb-glove100",
         "dataset": {"repo_id": "DataScience-UIBK/RETECO-SemEval2027", "revision": "c21e10ba8aa60eaa201f60fc4604364469c5ec17", "files": input_files},

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "owner": "组员B",
+  "owner": "jiangqianhua",
   "repo": "https://github.com/runlin1113/OpenNLP",
   "branch": "feat/inclass-memberb-glove100",
   "dataset": {
@@ -87,7 +87,7 @@
     "__pycache__/retrieve.cpython-311.pyc": "bce432997387ecf65bb88a4f278278a565945f589f38f83d15234c9f92498d63",
     "__pycache__/score.cpython-311.pyc": "f2fd8b1ed68dd31bd5e913f979b21adbdc29b4465c92d5883ef35b0e23b7bf0f",
     "__pycache__/test_pipeline.cpython-311.pyc": "ec327548999f77be901de17c835bc53735ed7dbe48a83b14e07742dbab2a8b7c",
-    "build_evidence.py": "8fa62965a26a5e194d1e38db1c06a9ceac1e34f4b88d966ea8eb3a34f7676627",
+    "build_evidence.py": "1d4e405fead53d135b15f6c05deeacc92ceb498b7629127e6b4d964cea34f5b9",
     "download_data.py": "9286a69cb93ba3815aba206592cf0fbd771828af5064fed6e6b02bdd254700e3",
     "download_model.py": "6c063d2617cf2b91a2ab89f02b46f474810e82dab9d3134bd0db4de1d953fcd2",
     "preprocess.py": "40f16821f8948134cbe6fa75469d738a6825b63e70fad9f30e1621a43e76722e",

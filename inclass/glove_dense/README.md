@@ -1,4 +1,4 @@
-# 课内方法组：GloVe 基础稠密检索（组员 B）
+# 课内方法组：GloVe 基础稠密检索（jiangqianhua）
 
 本目录实现 RETECO Track 1a 的无时间感知对照组：预训练 GloVe 词向量 → 平均池化 → L2 归一化 → 余弦相似度 → 全库 top-100 TREC run。
 

@@ -2,7 +2,7 @@
   "template_only": false,
   "instructions": "登记模板，不是可执行配置；复制到独立run目录，填写实际值并将template_only改为false。",
   "run_id": "20261205_memberB_glove100_mean",
-  "owner": "组员B",
+  "owner": "jiangqianhua",
   "method": "GloVe 6B.100d average pooling + cosine (mean)",
   "reproduction_scope_and_changes": "课内词向量检索实现；完整13领域train/dev全库检索。非论文复现；未加入任何时间抽取、改写或重排序模块。主方法：等权平均池化。",
   "paper_or_course_reference": "Pennington, Socher, Manning. GloVe: Global Vectors for Word Representation. EMNLP 2014, D14-1162. 课程出处：NLP课堂词向量/分布式表示；词语义相似度。",
